@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>太空音乐教室 Space Music Classroom</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.37/Tone.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-layer">
+        <div class="ui-header">
+            <h3>太空音乐教室 Space Music Classroom</h3>
+            <button id="minimize-ui" class="minimize-btn" title="收起面板">«</button>
+        </div>
+
+        <div id="ui-content">
+            <button id="start-btn">开始 Start Now</button>
+
+            <div class="style-buttons">
+                <button class="style-btn" data-style="techno">出发 Departure</button>
+                <button class="style-btn" data-style="zen">穿越 Transit</button>
+                <button class="style-btn" data-style="retro">抵达 Arrival</button>
+            </div>
+
+            <button id="toggle-strudel" class="toggle-btn">🎵 编译音乐 Craft Music</button>
+
+            <p id="status">等待摄像头启动...</p>
+            <p class="hint">单手：拇指食指控制音量 | 双手：鼓掌触发击掌特效</p>
+        </div>
+    </div>
+
+    <!-- 最小化后的展开按钮 -->
+    <button id="expand-ui" class="expand-btn" style="display: none;" title="展开面板">»</button>
+
+    <!-- Craft Code Editor Panel -->
+    <div id="strudel-panel" style="display: none;">
+        <div class="strudel-header">
+            <h3>🎵 Craft Music</h3>
+            <button id="run-strudel" class="run-btn">▶ 运行 Run (Ctrl+Enter)</button>
+            <button id="stop-strudel" class="stop-btn">⏹ 停止 Stop</button>
+            <button id="close-strudel" class="close-btn">✕</button>
+        </div>
+        <div class="strudel-content">
+            <textarea id="strudel-code" spellcheck="false" placeholder="Craft Music - 在当前时态下创作异变声响
+使用 JavaScript + Tone.js 修改音乐！
+
+提示：
+- 当前时态的可视化风格将被保留
+- 你的代码只影响音乐，不改变视觉
+- 可用对象: synth（合成器）, Tone（音频库）
+
+点击下方示例按钮快速开始..."></textarea>
+            <div class="strudel-examples">
+                <h4>示例风格：</h4>
+                <button class="example-btn" data-example="bass">底音 Bass</button>
+                <button class="example-btn" data-example="drums">鼓机 Drums</button>
+                <button class="example-btn" data-example="hihat">镲片 Hi-Hat</button>
+                <button class="example-btn" data-example="melody">旋律 Melody</button>
+                <button class="example-btn" data-example="effects">效果器 FX</button>
+            </div>
+            <div class="strudel-output" id="strudel-output">
+                <div style="color: #666; padding: 10px;">
+                    💡 提示：选择时态后，在此创作音乐，可视化风格将保持不变
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <video id="webcam" playsinline></video>
+    <script src="sketch.js"></script>
+</body>
+</html>

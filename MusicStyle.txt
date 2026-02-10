@@ -1,0 +1,21 @@
+function updateMusicStyle() {
+    const prompt = document.getElementById('style-text').value.toLowerCase();
+    
+    if (prompt.includes('cyberpunk') || prompt.includes('techno')) {
+        // 设置为硬核、快节奏的锯齿波
+        synth.set({ oscillator: { type: "sawtooth" } });
+        playLoop("120n"); 
+    } else if (prompt.includes('zen') || prompt.includes('ambient')) {
+        // 设置为柔和的正弦波，长释放时间
+        synth.set({ oscillator: { type: "sine" }, envelope: { release: 2 } });
+        playLoop("2n");
+    }
+}
+
+function playLoop(interval) {
+    Tone.Transport.cancel();
+    Tone.Transport.scheduleRepeat((time) => {
+        synth.triggerAttackRelease("C3", interval, time);
+    }, interval);
+    Tone.Transport.start();
+}
